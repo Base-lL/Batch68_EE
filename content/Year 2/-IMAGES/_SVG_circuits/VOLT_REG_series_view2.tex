@@ -1,0 +1,39 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+% Define common style for the blocks (no fill colors)
+\tikzset{block/.style={draw, thick, minimum width=2.5cm, minimum height=1.5cm, align=center}}
+
+% Place the blocks
+\node[block] (ctrl) at (0, 2.5) {Control\\element};
+\node[block] (ref)  at (-3.5, 0) {Reference\\voltage};
+\node[block] (err)  at (0, 0) {Error\\detector};
+\node[block] (samp) at (3.5, 0) {Sample\\circuit};
+
+% Top input/output branches with junction dots (default black text)
+\draw (-5.5, 2.5) node[left] {$V_{IN}$} to[short, o-] (-3.5, 2.5) node[circ] (j1) {} -- (ctrl.west);
+\draw (ctrl.east) -- (3.5, 2.5) node[circ] (j2) {} to[short, -o] (5.5, 2.5) node[right] {$V_{OUT}$};
+
+% Connections from top wire down to blocks
+\draw (j1) -- (ref.north);
+\draw (j2) -- (samp.north);
+
+% Signal arrows between the lower blocks and control element
+\draw[-latex] (ref.east) -- (err.west);
+\draw[-latex] (samp.west) -- (err.east);
+\draw[-latex] (err.north) -- (ctrl.south);
+
+% Common ground line at the bottom
+\draw (ref.south) -- (-3.5, -1.5) coordinate (gL);
+\draw (samp.south) -- (3.5, -1.5) coordinate (gR);
+\draw (gL) -- (gR);
+
+% Ground connection in the center
+\draw (0, -1.5) node[circ] {} -- (0, -1.8) node[ground] {};
+
+\end{circuitikz}
+\end{document}

@@ -1,0 +1,61 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+
+% Op-amp node (standard orientation: '-' on top, '+' on bottom)
+\node[op amp] (op) at (0,0) {};
+
+% Shunt Transistor Q1 (NPN)
+\node[npn, tr circle] (Q1) at (2.5, 0) {};
+\node[right=6pt] at (Q1) {$Q_1$};
+
+% Input rail: VIN -> R1 -> Q1 Collector junction
+\draw (-4.5, 2.5) node[left] {$V_{IN}$} to[short, o-] (-2.5, 2.5) node[circ] (j1) {};
+\draw (j1) to[R, l_=$R_1$] (2.5, 2.5) node[circ] (j_col) {};
+
+% Reference branch: R2 and Zener diode D1
+\draw (j1) to[R, l=$R_2$] (-2.5, 0.5) node[circ] (j_ref) {};
+\node[left=2pt] at (j_ref) {$V_{REF}$};
+
+% Extended ground plane for spacious components
+% Zener diode drawn from ground UP to ensure cathode (bar) is on top
+\draw (-2.5, -4.0) node[ground] {} to[zD, l_=$D_1$] (j_ref);
+
+% Connect reference node to Op-amp inverting (-) input (top)
+\draw (j_ref) -- (op.-);
+
+% Connect Op-amp output to Q1 Base
+\draw (op.out) -- (Q1.B);
+
+% Connect Q1 Collector to top rail
+\draw (j_col) -- (Q1.C);
+% Connect Q1 Emitter straight down to extended ground
+\draw (Q1.E) -- (Q1.E |- 0, -4.0) node[ground] {};
+
+% Top rail continues from Q1 Collector junction to Voltage Divider junction
+\draw (j_col) -- (4.5, 2.5) node[circ] (j_div) {};
+
+% Right branch: Feedback voltage divider R3 and R4
+% Extended to y=-4.0 to give both resistors plenty of vertical room
+\draw (j_div) to[R, l=$R_3$] (4.5, -0.5) node[circ] (j_fb) {};
+\draw (j_fb) to[R, l=$R_4$] (4.5, -4.0) node[ground] {};
+
+% Clean feedback routing: step left to avoid overlapping R4, then drop under Q1
+\draw (j_fb) -- (3.5, -0.5) -- (3.5, -2.5) -- (-1.5, -2.5) |- (op.+);
+
+% Output rail to VOUT terminal and Load Resistor RL
+\draw (j_div) -- (6.5, 2.5) coordinate (j_corner);
+\draw (j_corner) to[R, l=$R_L$] (6.5, -4.0) node[ground] {};
+
+% Place the open circle explicitly at the corner on top of the lines
+\node[ocirc] at (j_corner) {};
+\node[above right] at (j_corner) {$V_{OUT}$};
+
+
+
+\end{circuitikz}
+\end{document}

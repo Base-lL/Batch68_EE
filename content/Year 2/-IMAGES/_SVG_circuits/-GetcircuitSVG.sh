@@ -2,7 +2,7 @@
 set -e
 
 # PUBLIC
-FILENAME="OP_AMP_buffer"
+FILENAME="TIMER_internal"
 
 # PRIVATE
 build_dir=".build"

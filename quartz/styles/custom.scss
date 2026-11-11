@@ -34,9 +34,6 @@
     //--secondary: var(--file-color) !important;
 }
 
-p, blockquote {
-    white-space: pre-line !important;
-}
 
 
 
@@ -69,6 +66,10 @@ figure{
     flex-direction: column;
     align-items: center;
     margin-bottom: 2rem;
+}
+
+blockquote{
+    padding: 1rem !important;
 }
 
 .content-meta { color: #00fff7;}
@@ -127,8 +128,6 @@ figure{
 
 /*
  *  Force Right-to-Left (RTL) direction for specific notes.
- *  Use by adding this to your frontmatter:
- *  cssclasses: rtl-note
  */
 
 /* --- TARGET READING VIEW --- */

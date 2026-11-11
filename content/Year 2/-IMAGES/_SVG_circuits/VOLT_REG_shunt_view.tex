@@ -1,0 +1,28 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+% Define a standard style for the blocks
+
+\draw (0,0) node[left] {$V_{IN}$} to[short, o-] (1,0) node[circ] (j1) {}
+      to[R, l=$R_1$] (4,0) node[circ] (j2) {}
+      to[short, -o] (6,0) node[right] {$V_{OUT}$};
+
+% Shunt regulator block
+\node[draw, thick,  minimum width=4.5cm, minimum height=2.2cm, align=center] (shunt) at (4, -2.5) {Shunt\\regulator};
+
+% Connections to the block
+\draw (j2) -- (shunt.north);
+\draw (shunt.south) -- (4, -4) node[ground] {};
+
+% Input sensing line routed to the left side of the block
+\draw (j1) -- (1, -2.5) -- (shunt.west);
+
+
+
+
+\end{circuitikz}
+\end{document}
