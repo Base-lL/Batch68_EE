@@ -99,7 +99,7 @@ plugins:
     enabled: false
     order: 92
   - source: "@quartz-themes/core"
-    enabled: false
+    enabled: true
     options:
         theme: obsidian gruvbox   # keep whatever value you already have
         mode: both
