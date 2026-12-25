@@ -1,0 +1,44 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+\tikzset{block/.style={draw, thick, minimum width=2.4cm, minimum height=1.5cm, align=center}}
+
+
+    \draw (0,0) node[left] {$V_{IN}$} to[short, o-] (1,0) node[circ] (j1b) {}
+          to[R, l=$R_1$] (4,0) -- (7,0) node[circ] (j2b) {}
+          -- (9,0) to[short, -o] (10.5,0) node[right] {$V_{OUT}$};
+
+    % Component Blocks
+    \node[block] (ref)  at (1, -2.5) {Reference\\voltage};
+    \node[block] (err)  at (4, -2.5) {Error\\detector};
+    \node[block] (ctrl) at (7, -2.5) {Control\\element\\(shunt)};
+    \node[block] (samp) at (9, -4.5) {Sample\\circuit};
+
+    % Downward connections from the top rail
+    \draw (j1b) -- (ref.north);
+    \draw (j2b) -- (ctrl.north);
+    \draw (9,0) -- (samp.north);
+
+    % Forward signal arrows between blocks
+    \draw[-latex] (ref.east) -- (err.west);
+    \draw[-latex] (err.east) -- (ctrl.west);
+
+    % Feedback path routed from Sample circuit under the Control element to Error detector
+    \draw[-latex] (samp.west) -- (4, -4.5) -- (err.south);
+
+    % Common ground rail linking the bottom blocks
+    \draw (ref.south) -- (1, -6) coordinate (g1);
+    \draw (ctrl.south) -- (7, -6) node[circ] (g2) {};
+    \draw (samp.south) -- (9, -6) coordinate (g3);
+
+    % Draw the continuous ground wire and attach the symbol
+    \draw (g1) -- (g3);
+    \draw (g2) -- (7, -6.4) node[ground] {};
+
+
+\end{circuitikz}
+\end{document}

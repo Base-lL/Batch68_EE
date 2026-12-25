@@ -1,0 +1,104 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+
+% Left rail: Vcc, Voltage divider (RA, RB, RC), and Ground
+% Draw Vcc pin (8)
+\draw (0, 7) node[ocirc] {} node[above left] {$V_{CC}$} node[right] {(8)} -- (0, 6);
+
+% Resistor RA
+\draw (0, 6) to[R, a=5 k$\Omega$] (0, 3.5) node[circ] (j_ctrl) {};
+
+% Resistor RB
+\draw (j_ctrl) to[R, a=5 k$\Omega$] (0, 0.5) node[circ] (j_ref) {};
+
+% Resistor RC (Wire drawn first to shift the resistor down without stretching)
+\draw (j_ref) -- ++(0, -2) to[R, a=5 k$\Omega$] ++(0, -2.5) node[circ] (j_gnd) {};
+
+% Ground rail and pin (1)
+\draw (j_gnd) -- (0, -4.0) node[circ] (j_emit) {} -- (0, -5.0) node[ocirc] {} node[below] {Gnd} node[right] {(1)};
+
+% ==========================================
+% Comparators
+% ==========================================
+% Upper Comparator
+\node[op amp, noinv input up] (compU) at (3.5, 4.0) {};
+\node[align=center, above] at (3.5, 5.1) {Upper\\comparator};
+
+% Threshold pin (6) to Upper Comp (+)
+\draw (-2, 4.5) node[left] {Threshold} node[above right] {(6)} to[short, o-] (compU.+);
+
+% Control voltage pin (5) to Upper Comp (-)
+\draw (-2, 3.5) node[left, align=center] {Control\\voltage} node[above right] {(5)} to[short, o-] (j_ctrl) -- (compU.-);
+
+% Lower Comparator
+\node[op amp, noinv input up] (compL) at (3.5, 0.0) {};
+\node[align=center, above] at (3.5, 1.1) {Lower\\comparator};
+
+% Reference voltage to Lower Comp (+)
+\draw (j_ref) -- (compL.+);
+
+% Trigger pin (2) to Lower Comp (-)
+\draw (-2, -0.5) node[left] {Trigger} node[above right] {(2)} to[short, o-] (compL.-);
+
+
+% ==========================================
+% RS Flip-Flop
+% ==========================================
+\draw[thick] (6, 0.5) rectangle (7.5, 3.5);
+\node at (6.75, 3.8) {Flip-flop};
+
+% Input/Output labels inside the Flip-flop
+\node[right] at (6, 3.0) {$R$};
+\node[right] at (6, 1.0) {$S$};
+\node[left]  at (7.5, 2.0) {$Q$};
+
+% Connect comparators to Flip-flop
+\draw (compU.out) -- (5.2, 4.0) |- (6, 3.0);
+\draw (compL.out) -- (5.2, 0.0) |- (6, 1.0);
+
+% Reset pin (4) with inverting circle at the bottom of the Flip-flop
+\node[ocirc] (rst_dot) at (6.75, 0.5) {};
+\draw (rst_dot.south) -- (6.75, -5.0) node[ocirc] {} node[below] {Reset} node[right] {(4)};
+
+
+% ==========================================
+% Output Buffer
+% ==========================================
+% Drawn as a triangle with an inverting dot at the input
+\draw[thick] (9, 3.0) -- (9, 1.0) -- (11, 2.0) -- cycle;
+\node[ocirc] (buf_in) at (8.9, 2.0) {};
+\node[align=center] at (10, 0.6) {Output\\buffer};
+
+% Connect Flip-flop Q to Output Buffer, creating a junction for the transistor
+\draw (7.5, 2.0) -- (8.3, 2.0) node[circ] (j_q) {} -- (buf_in.west);
+
+% Output pin (3)
+\draw (11, 2.0) to[short, -o] (12.5, 2.0) node[right] {Output} node[above left] {(3)};
+
+
+% ==========================================
+% Discharge Path Transistor
+% ==========================================
+% xscale=-1 mirrors the NPN so the base connects from the right side
+\node[npn, tr circle, xscale=-1] (Qd) at (5.5, -2.5) {};
+
+% Text Labels for the Transistor
+\node[align=left, below left = 10px] at (Qd.C) {Discharge\\path transistor};
+\node[above right] at (Qd.B) {$Q_d$};
+
+% Connect Q output branch to Transistor Base
+\draw (j_q) |- (Qd.B);
+
+% Discharge pin (7) to Transistor Collector
+\draw (-2, -1.5) node[left] {Discharge} node[above right] {(7)} to[short, o-] (5.5, -1.5) -- (Qd.C);
+
+% Transistor Emitter to Ground Rail
+\draw (Qd.E) |- (j_emit);
+
+\end{circuitikz}
+\end{document}

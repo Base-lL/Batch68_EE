@@ -1,0 +1,44 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+% Op-amp node with non-inverting (+) input on top
+\node[op amp, noinv input up] (op) at (0,0) {};
+
+% Transistor Q1 (NPN), rotated 90 degrees CCW to align Emitter on right
+\node[npn, tr circle, rotate=90] (Q1) at (2, 2.5) {};
+% Label Q1 manually placed outside the transistor circle
+\node at (2.7, 2.0) {$Q_1$};
+
+% Input terminal and top rail to Q1 Collector
+\draw (-4.5, 2.5) node[left] {$V_{IN}$} to[short, o-] (-2.5, 2.5) node[circ] (j1) {} -- (Q1.C);
+
+% Output rail from Q1 Emitter
+\draw (Q1.E) -- (4.5, 2.5) node[circ] (j2) {} to[short, -o] (6, 2.5) node[right] {$V_{OUT}$};
+
+% Left branch: R1 and Zener diode D1 for reference voltage
+% Using l_= places the labels on the right side of the components[cite: 8]
+\draw (j1) to[R, l_=$R_1$] (-2.5, 0.5) node[circ] (j_ref) {};
+\node[left=2pt] at (j_ref) {$V_{REF}$};
+\draw (-2.5, -1.5) node[ground] {} to[zD, l_=$D_1$] (j_ref);
+
+% Connection from reference junction to Op-amp non-inverting input (+)
+\draw (j_ref) -- (op.+);
+
+% Connection from Op-amp output to Q1 Base
+\draw (op.out) -| (Q1.B);
+
+% Right branch: Voltage divider R2 and R3
+% Using l_= places the labels on the right side[cite: 8]
+\draw (j2) to[R, l_=$R_2$] (4.5, 0) node[circ] (j_fb) {};
+\draw (j_fb) to[R, l_=$R_3$] (4.5, -2.5) node[ground] {};
+
+% Feedback path from divider to the inverting input (-)
+% Routes cleanly to the left from the junction to avoid overlapping R3, then drops under the op-amp
+\draw (j_fb) -- (2.5, 0) -- (2.5, -1.5) -- (-1.5, -1.5) |- (op.-);
+
+\end{circuitikz}
+\end{document}

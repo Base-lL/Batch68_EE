@@ -48,7 +48,7 @@ configuration:
     enableRSS: true
 plugins:
   - source: "@quartz-community/created-modified-date"
-    enabled: true
+    enabled: false
     options:
       defaultDateType: modified
       priority:
@@ -86,6 +86,8 @@ plugins:
     enabled: true
     options:
       renderEngine: katex
+      katexOptions:
+        strict: ignore
     order: 80
   - source: "@quartz-community/citations"
     enabled: false
@@ -99,8 +101,11 @@ plugins:
   - source: "@quartz-themes/core"
     enabled: false
     options:
-      theme: Tokyo Night
-      mode: both
+        theme: obsidian gruvbox   # keep whatever value you already have
+        mode: both
+        # aspects:
+        #     callouts: anuppuccin
+        #     tables: anuppuccin
   - source: "@quartz-community/explicit-publish"
     enabled: false
   - source: "@quartz-community/alias-redirects"
@@ -128,9 +133,13 @@ plugins:
     enabled: true
   - source: "@quartz-community/explorer"
     enabled: true
+    options:
+        sort:
+        - folder
+        - name
     layout:
-      position: left
-      priority: 50
+        position: left
+        priority: 50
   - source: "@quartz-community/graph"
     enabled: true
     layout:
@@ -155,7 +164,7 @@ plugins:
       position: beforeBody
       priority: 10
   - source: "@quartz-community/content-meta"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 20
@@ -196,7 +205,7 @@ plugins:
       position: afterBody
       priority: 10
   - source: "@quartz-community/footer"
-    enabled: true
+    enabled: false
     options:
       links:
         GitHub: https://github.com/jackyzha0/quartz

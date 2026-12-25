@@ -1,0 +1,21 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+% Series regulator block with a light green fill
+\node[draw, thick,  minimum width=4.5cm, minimum height=2.2cm, align=center] (reg) at (0,0) {Series\\regulator};
+
+% Input terminal and cyan label (VIN)
+\draw (-3.5, 0) node[left] {$V_{IN}$} to[short, o-] (reg.west);
+
+% Output terminal and cyan label (VOUT)
+\draw (reg.east) to[short, -o] (3.5, 0) node[right] {$V_{OUT}$};
+
+% Ground connection at the bottom
+\draw (reg.south) -- ++(0,-0.8) node[ground] {};
+
+\end{circuitikz}
+\end{document}

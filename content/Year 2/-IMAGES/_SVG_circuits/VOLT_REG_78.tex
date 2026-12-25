@@ -1,0 +1,32 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+% 78XX Regulator block
+\node[draw, thick, minimum width=2.5cm, minimum height=1.5cm, align=center] (reg) at (0,0) {78XX};
+
+% Input terminal and rail
+\draw (-3.5, 0) node[left, align=center] {Positive\\input}
+      to[short, o-] (-2, 0) node[circ] (j_in) {}
+      -- (reg.west);
+
+% Input capacitor (polarized with curved plate)
+\draw (j_in) to[pC] (-2, -2) node[ground] {};
+
+% Ground pin from the regulator
+\draw (reg.south) -- (0, -0.8) node[right,yshift=-10pt] {Gnd} -- (0, -2) node[ground] {};
+
+% Output terminal and rail
+\draw (reg.east) -- (2, 0) node[circ] (j_out) {}
+      to[short, -o] (3.5, 0) node[right, align=center] {Positive\\output};
+
+% Output capacitor (polarized with curved plate)
+\draw (j_out) to[pC] (2, -2) node[ground] {};
+
+
+
+\end{circuitikz}
+\end{document}

@@ -1,0 +1,13 @@
+#!/bin/bash
+set -e
+
+# PUBLIC
+FILENAME="TIMER_internal"
+
+# PRIVATE
+build_dir=".build"
+
+latex -interaction=nonstopmode -output-directory="${build_dir}" ${FILENAME}.tex
+dvisvgm --no-fonts --exact-bbox "${build_dir}/${FILENAME}.dvi" -o "${FILENAME}.svg"
+gwenview "${FILENAME}.svg"
+exit
