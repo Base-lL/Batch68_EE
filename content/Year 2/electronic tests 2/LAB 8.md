@@ -26,7 +26,7 @@ In the small-signal model used in this lab ($g_m = I_C / V_T$, $r_\pi = \beta / 
 | **Parameter / Condition**                                                                    | **6. With CB​ Present (Base at AC ground)**                                                                                         | **7. With CB​ Removed (RB​=R1​∥R2​ in series with base)**                                                                                       |
 | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Input Resistance ($R_{in}$)**                                                              | $R_{in} = R_E \parallel \dfrac{1}{g_m}$<br><br>  <br>  <br><br>(exact: $R_E \parallel r_e$, where $r_e = \dfrac{r_\pi}{\beta + 1}$) | $R_{in} = R_E \parallel \left(\dfrac{r_\pi + R_B}{\beta + 1}\right) \approx R_E \parallel \left(\dfrac{1}{g_m} + \dfrac{R_B}{\beta + 1}\right)$ |
-| **Output Resistance ($R_{out}$)**                                                            | $R_{out} = R_C$<br><br>  <br>  <br><br>_(including $r_o$ at $R_s=0$: $R_C \parallel r_o$)_                                          | $R_{out} = R_C$<br><br>  <br>  <br><br>_(neglecting $r_o$)_                                                                                     |
+| **Output Resistance ($R_{out}$)**                                                            | $R_{out} = R_C$<br><br>  <br>  <br><br>*(including $r_o$ at $R_s=0$: $R_C \parallel r_o$)*                                          | $R_{out} = R_C$<br><br>  <br>  <br><br>*(neglecting $r_o$)*                                                                                     |
 | **Voltage Gain ($A_v$)**<br><br>  <br>  <br><br>($R_s = 0,\; R_L = \infty$)                  | $A_v = g_m R_C$                                                                                                                     | $A_v = \dfrac{\beta R_C}{r_\pi + R_B} = \dfrac{g_m R_C}{1 + R_B / r_\pi}$                                                                       |
 | **Voltage Gain ($A_v$)**<br><br>  <br>  <br><br>($R_s = 0,\; R_L \text{ finite}$)            | $A_v = g_m (R_C \parallel R_L)$                                                                                                     | $A_v = \dfrac{\beta (R_C \parallel R_L)}{r_\pi + R_B} = \dfrac{g_m (R_C \parallel R_L)}{1 + R_B / r_\pi}$                                       |
 | **Voltage Gain ($A_v$)**<br><br>  <br>  <br><br>($R_s \text{ finite},\; R_L = \infty$)       | $A_v = \left(\dfrac{R_{in}}{R_s + R_{in}}\right) g_m R_C$                                                                           | $A_v = \left(\dfrac{R_{in}}{R_s + R_{in}}\right) \dfrac{\beta R_C}{r_\pi + R_B}$                                                                |
@@ -38,9 +38,9 @@ In the small-signal model used in this lab ($g_m = I_C / V_T$, $r_\pi = \beta / 
 
 - $g_m = \dfrac{I_C}{V_T} = \dfrac{2.45\text{ mA}}{25.86\text{ mV}} = \mathbf{94.7\text{ mS}}$
     
-- $r_\pi = \dfrac{V_T}{I_B} = \dfrac{25.86\text{ mV}}{8.15\ \mu\text{A}} = \mathbf{3.18\text{ k}\Omega}$ _(or $\dfrac{\beta}{g_m} = \dfrac{110}{94.7\text{ mS}} = \mathbf{1.16\text{ k}\Omega}$ using datasheet $\beta = 110$)_
+- $r_\pi = \dfrac{V_T}{I_B} = \dfrac{25.86\text{ mV}}{8.15\ \mu\text{A}} = \mathbf{3.18\text{ k}\Omega}$ *(or $\dfrac{\beta}{g_m} = \dfrac{110}{94.7\text{ mS}} = \mathbf{1.16\text{ k}\Omega}$ using datasheet $\beta = 110$)*
     
-- $A_{v0,\text{calc}} = g_m (R_C \parallel r_o) = 94.7\text{ mS} \times 2.043\text{ k}\Omega = \mathbf{193.5}$ _(measured baseline $A_{v0} = \mathbf{183.2}$)_
+- $A_{v0,\text{calc}} = g_m (R_C \parallel r_o) = 94.7\text{ mS} \times 2.043\text{ k}\Omega = \mathbf{193.5}$ *(measured baseline $A_{v0} = \mathbf{183.2}$)*
     
 
 ### Experiment IV: Measuring the Input Resistance (Page 9)
@@ -52,7 +52,7 @@ In the small-signal model used in this lab ($g_m = I_C / V_T$, $r_\pi = \beta / 
 
 | **Input Resistance** ($R_{in}$​) |                                                                                                                                                                                              |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Calculated**                   | $R_E \parallel \dfrac{1}{g_m} = 560\ \Omega \parallel 10.56\ \Omega = \mathbf{10.36\ \Omega}$ _(including $X_{C1} = 1.59\ \Omega$ at $10\text{ kHz}$ gives $\approx \mathbf{11.9\ \Omega}$)_ |
+| **Calculated**                   | $R_E \parallel \dfrac{1}{g_m} = 560\ \Omega \parallel 10.56\ \Omega = \mathbf{10.36\ \Omega}$ *(including $X_{C1} = 1.59\ \Omega$ at $10\text{ kHz}$ gives $\approx \mathbf{11.9\ \Omega}$)* |
 | **Measured**                     | **$11.99\ \Omega$** (from `RIN.png` at $10\text{ kHz}$)                                                                                                                                      |
 
 - **Value of $r_\pi$:** **$3.18\text{ k}\Omega$** (from simulated $I_B = 8.15\ \mu\text{A}$, $\beta \approx 301$) — or **$1.16\text{ k}\Omega$** if using the datasheet minimum $\beta = 110$.
@@ -71,13 +71,15 @@ In the small-signal model used in this lab ($g_m = I_C / V_T$, $r_\pi = \beta / 
 
 | **Output Resistance ($R_{out}$​)** |                                                                                                                                                                   |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Calculated**                     | $R_C \parallel r_o = 2.2\text{ k}\Omega \parallel 28.6\text{ k}\Omega = \mathbf{2.04\text{ k}\Omega}$ _(or $R_C = \mathbf{2.2\text{ k}\Omega}$ neglecting $r_o$)_ |
+| **Calculated**                     | $R_C \parallel r_o = 2.2\text{ k}\Omega \parallel 28.6\text{ k}\Omega = \mathbf{2.04\text{ k}\Omega}$ *(or $R_C = \mathbf{2.2\text{ k}\Omega}$ neglecting $r_o$)* |
 | **Measured**                       | **$2.043\text{ k}\Omega$** (from `ROUT.png` at $12\text{ kHz}$)                                                                                                   |
 
 - **Value of $r_o$:** From $R_{out} = R_C \parallel r_o = 2.043\text{ k}\Omega$ and $R_C = 2.2\text{ k}\Omega$:
-    
-    $$r_o = \frac{R_C \cdot R_{out}}{R_C - R_{out}} = \frac{2.2\text{ k}\Omega \times 2.043\text{ k}\Omega}{2.2\text{ k}\Omega - 2.043\text{ k}\Omega} \approx \mathbf{28.6\text{ k}\Omega}$$
-    
+
+$$
+r_o = \frac{R_C \cdot R_{out}}{R_C - R_{out}} = \frac{2.2\text{ k}\Omega \times 2.043\text{ k}\Omega}{2.2\text{ k}\Omega - 2.043\text{ k}\Omega} \approx \mathbf{28.6\text{ k}\Omega}
+$$
+
 
 **Comment:** The output impedance is high and is governed by the collector resistor $R_C$ in parallel with the transistor's Early resistance $r_o$.
 
@@ -91,7 +93,7 @@ In the small-signal model used in this lab ($g_m = I_C / V_T$, $r_\pi = \beta / 
 
 | **Voltage Gain (AvA_vAv​)** | **Without RsR_sRs​ (Rs=0 ΩR_s = 0\ \OmegaRs​=0 Ω)**                        | **With Rs=1 kΩR_s = 1\text{ k}\OmegaRs​=1 kΩ**                                                                                            |
 | --------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Calculated**              | $g_m(R_C \parallel r_o) = \mathbf{193.5}$                                  | $193.5 \times \dfrac{10.36\ \Omega}{10.36\ \Omega + 1000\ \Omega} = \mathbf{1.98}$ _(or $\mathbf{2.17}$ using measured $A_{v0}, R_{in}$)_ |
+| **Calculated**              | $g_m(R_C \parallel r_o) = \mathbf{193.5}$                                  | $193.5 \times \dfrac{10.36\ \Omega}{10.36\ \Omega + 1000\ \Omega} = \mathbf{1.98}$ *(or $\mathbf{2.17}$ using measured $A_{v0}, R_{in}$)* |
 | **Measured**                | $\dfrac{1.832\text{ V}_{pp}}{10\text{ mV}_{pp}} = \mathbf{183.2}$          | $\dfrac{21.1\text{ mV}_{pp}}{10\text{ mV}_{pp}} = \mathbf{2.11}$                                                                          |
 | **Comment**                 | Maximum gain is obtained with an ideal voltage source ($R_s = 0\ \Omega$). | Because $R_{in} \approx 10.4\text{–}12\ \Omega \ll R_s$, nearly all the source signal drops across $R_s$, severely attenuating the gain.  |
 
@@ -99,15 +101,15 @@ In the small-signal model used in this lab ($g_m = I_C / V_T$, $r_\pi = \beta / 
 
   
 
-|**Voltage Gain (AvA_vAv​)**|**Without RLR_LRL​ (RL=∞ ΩR_L = \infty\ \OmegaRL​=∞ Ω)**|**With RL=2.2 kΩR_L = 2.2\text{ k}\OmegaRL​=2.2 kΩ**|
-|---|---|---|
-|**Calculated**|$g_m(R_C \parallel r_o) = \mathbf{193.5}$|$94.7\text{ mS} \times (2.043\text{ k}\Omega \parallel 2.2\text{ k}\Omega) = \mathbf{100.3}$ _(or $\mathbf{95.0}$ scaled from measured $A_{v0}$)_|
-|**Measured**|$\dfrac{1.832\text{ V}_{pp}}{10\text{ mV}_{pp}} = \mathbf{183.2}$|$\dfrac{951.4\text{ mV}_{pp}}{10\text{ mV}_{pp}} = \mathbf{95.1}$|
-|**Comment**|Unloaded gain is determined by $R_C \parallel r_o$.|Connecting $R_L = 2.2\text{ k}\Omega \approx R_C$ halves the effective AC collector load, reducing voltage gain by nearly half.|
+| **Voltage Gain (AvA_vAv​)** | **Without RLR_LRL​ (RL=∞ ΩR_L = \infty\ \OmegaRL​=∞ Ω)**          | **With RL=2.2 kΩR_L = 2.2\text{ k}\OmegaRL​=2.2 kΩ**                                                                                              |
+| --------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Calculated**              | $g_m(R_C \parallel r_o) = \mathbf{193.5}$                         | $94.7\text{ mS} \times (2.043\text{ k}\Omega \parallel 2.2\text{ k}\Omega) = \mathbf{100.3}$ *(or $\mathbf{95.0}$ scaled from measured $A_{v0}$)* |
+| **Measured**                | $\dfrac{1.832\text{ V}_{pp}}{10\text{ mV}_{pp}} = \mathbf{183.2}$ | $\dfrac{951.4\text{ mV}_{pp}}{10\text{ mV}_{pp}} = \mathbf{95.1}$                                                                                 |
+| **Comment**                 | Unloaded gain is determined by $R_C \parallel r_o$.               | Connecting $R_L = 2.2\text{ k}\Omega \approx R_C$ halves the effective AC collector load, reducing voltage gain by nearly half.                   |
 
 ### Experiment VII: Impact of the Base Capacitor $C_B$ (Page 12)
 
-_(Calculated with $R_B = R_1 \parallel R_2 = 8.25\text{ k}\Omega$, $g_m = 94.7\text{ mS}$, and $\beta_{\text{sim}} = 301$ [$r_\pi = 3.18\text{ k}\Omega$]; datasheet $\beta = 110$ [$r_\pi = 1.16\text{ k}\Omega$] values shown in parentheses)_
+*(Calculated with $R_B = R_1 \parallel R_2 = 8.25\text{ k}\Omega$, $g_m = 94.7\text{ mS}$, and $\beta_{\text{sim}} = 301$,  $r_\pi = 3.18\text{ k}\Omega$; datasheet $\beta = 110$ , $r_\pi = 1.16\text{ k}\Omega$ values shown in parentheses)*
 
   
 
@@ -122,12 +124,12 @@ _(Calculated with $R_B = R_1 \parallel R_2 = 8.25\text{ k}\Omega$, $g_m = 94.7\t
 
 ### Experiment VIII: Usefulness of the Emitter Follower (Page 13)
 
-_(For $R_L = 200\ \Omega$ and buffer $Q_2$ biased at $I_{E2} = 5\text{ mA}$, where $r_{e2} = V_T / I_{E2} = 5.17\ \Omega$ and $R_{in2} = (\beta_2 + 1)(r_{e2} + R_L) \approx 61.9\text{ k}\Omega$)_
+*(For $R_L = 200\ \Omega$ and buffer $Q_2$ biased at $I_{E2} = 5\text{ mA}$, where $r_{e2} = V_T / I_{E2} = 5.17\ \Omega$ and $R_{in2} = (\beta_2 + 1)(r_{e2} + R_L) \approx 61.9\text{ k}\Omega$)*
 
   
 
-|**Voltage Gain (AvA_vAv​)**|**Without the Emitter Follower (200 Ω200\ \Omega200 Ω directly at CB output)**|**With the Emitter Follower (Q2Q_2Q2​ buffer before 200 Ω200\ \Omega200 Ω)**|
-|---|---|---|
-|**Calculated**|$94.7\text{ mS} \times (2.043\text{ k}\Omega \parallel 200\ \Omega) = \mathbf{17.3}$ _(or $\mathbf{16.3}$ from measured $A_{v0}$)_|$A_{v1} \cdot A_{v2} = 187.4 \times \dfrac{200}{200 + 5.17} = \mathbf{182.6}$ _(or $\mathbf{173.0}$ from measured $A_{v0}$)_|
-|**Measured**|—|—|
-|**Comment**|Driving $200\ \Omega$ directly from the high-$R_{out}$ ($2.04\text{ k}\Omega$) CB stage causes heavy loading, collapsing gain by $>90\%$.|The emitter follower provides high $R_{in}$ ($\sim 62\text{ k}\Omega$) and low $R_{out}$ ($\sim 5.2\ \Omega$), isolating the CB stage and restoring nearly full gain.|
+| **Voltage Gain (AvA_vAv​)** | **Without the Emitter Follower (200 Ω200\ \Omega200 Ω directly at CB output)**                                                            | **With the Emitter Follower (Q2Q_2Q2​ buffer before 200 Ω200\ \Omega200 Ω)**                                                                                          |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Calculated**              | $94.7\text{ mS} \times (2.043\text{ k}\Omega \parallel 200\ \Omega) = \mathbf{17.3}$ *(or $\mathbf{16.3}$ from measured $A_{v0}$)*        | $A_{v1} \cdot A_{v2} = 187.4 \times \dfrac{200}{200 + 5.17} = \mathbf{182.6}$ *(or $\mathbf{173.0}$ from measured $A_{v0}$)*                                          |
+| **Measured**                | —                                                                                                                                         | —                                                                                                                                                                     |
+| **Comment**                 | Driving $200\ \Omega$ directly from the high-$R_{out}$ ($2.04\text{ k}\Omega$) CB stage causes heavy loading, collapsing gain by $>90\%$. | The emitter follower provides high $R_{in}$ ($\sim 62\text{ k}\Omega$) and low $R_{out}$ ($\sim 5.2\ \Omega$), isolating the CB stage and restoring nearly full gain. |

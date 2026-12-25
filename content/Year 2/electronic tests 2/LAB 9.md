@@ -69,12 +69,16 @@ Let $R_{in} = R_1 \parallel R_2$ and $r_o$ denote the MOSFET small-signal output
 ### Step 2: Resistor Calculations
 
 1. **Source Resistor ($R_S$):**
-    
-    $$R_S = \frac{V_{RS}}{I_D} = \frac{1.2\text{ V}}{2\text{ mA}} = 600\text{ }\Omega$$
+
+$$
+R_S = \frac{V_{RS}}{I_D} = \frac{1.2\text{ V}}{2\text{ mA}} = 600\text{ }\Omega
+$$
     
 2. **Drain Resistor ($R_D$):**
     
-    $$R_D = \frac{V_{DD} - V_{DS} - V_{RS}}{I_D} = \frac{12\text{ V} - 6\text{ V} - 1.2\text{ V}}{2\text{ mA}} = \frac{4.8\text{ V}}{2\text{ mA}} = 2.4\text{ k}\Omega$$
+$$
+R_D = \frac{V_{DD} - V_{DS} - V_{RS}}{I_D} = \frac{12\text{ V} - 6\text{ V} - 1.2\text{ V}}{2\text{ mA}} = \frac{4.8\text{ V}}{2\text{ mA}} = 2.4\text{ k}\Omega
+$$
     
 3. **Gate Bias Resistors ($R_1$ and $R_2$):** Following the manual's formulas ($V_{GS} = 3.4\text{ V}$, $V_G = 4.6\text{ V}$, and $R_1 \parallel R_2 = 50\text{ k}\Omega$):
     
@@ -127,10 +131,10 @@ Let $R_{in} = R_1 \parallel R_2$ and $r_o$ denote the MOSFET small-signal output
     - From the `.op` Q-point ($I_D = 2.18\text{ mA}$, $V_{GS} = 3.59\text{ V}$, $V_{to} = 3\text{ V}$): $g_m = \dfrac{2I_D}{V_{GS} - V_{to}} = 7.36\text{ mS} \implies \vert{}A_v\vert{} = g_m R_D = 7.36\text{ mS} \times 2.7\text{ k}\Omega = \mathbf{19.87\text{ V/V}}$ _(or $24.15\text{ V/V}$ using the manual's $k_p = 0.01\text{ A/V}^2, I_D = 2\text{ mA}$)_.
         
 
-||**Voltage gain (Av​)**|**Phase shift**|
-|---|---|---|
-|**Calculated**|**$-19.87$** ($19.87\text{ V/V}$)|**$180^\circ$**|
-|**Measured**|**$-19.88$** ($19.88\text{ V/V}$)|**$180^\circ$**|
+| **Voltage gain (Av​)** | **Phase shift**                   |                 |
+| ---------------------- | --------------------------------- | --------------- |
+| *Calculated*         | **$-19.87$** ($19.87\text{ V/V}$) | **$180^\circ$** |
+| *Measured*           | **$-19.88$** ($19.88\text{ V/V}$) | **$180^\circ$** |
 
 - **Comment:** The common-source amplifier inverts the input signal ($180^\circ$ phase shift) and amplifies the $5\text{ mV}$ input peak to $99.41\text{ mV}$, matching the theoretical gain $g_m R_D$.
     
@@ -148,10 +152,10 @@ Let $R_{in} = R_1 \parallel R_2$ and $r_o$ denote the MOSFET small-signal output
     - At $f = 10.03\text{ kHz}$ (`EXP4_1.png`, midband): $\vert{}Z_{in}\vert{} = \mathbf{50.00\text{ k}\Omega}$ ($50.000003\text{ k}\Omega$, purely resistive).
         
 
-||**Input resistance (RinR_{in}Rin​)**|
-|---|---|
-|**Calculated**|**$50.00\text{ k}\Omega$** ($R_1 \parallel R_2 = 130\text{ k}\Omega \parallel 81.25\text{ k}\Omega$)|
-|**Measured**|**$50.00\text{ k}\Omega$**|
+| **Input resistance (RinR_{in}Rin​)** |                                                                                                      |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| *Calculated*                       | **$50.00\text{ k}\Omega$** ($R_1 \parallel R_2 = 130\text{ k}\Omega \parallel 81.25\text{ k}\Omega$) |
+| *Measured*                         | **$50.00\text{ k}\Omega$**                                                                           |
 
 - **Why is $R_v$ equal to $R_{in}$ when $V_{out}$ is halved?** $R_v$ and $R_{in}$ form an input voltage divider: $V_{\text{gate}} = V_{in}\dfrac{R_{in}}{R_v + R_{in}}$. When the output amplitude drops to half its unloaded value, $\dfrac{R_{in}}{R_v + R_{in}} = \dfrac{1}{2}$, so **$R_v = R_{in}$**.
     
@@ -169,10 +173,11 @@ Let $R_{in} = R_1 \parallel R_2$ and $r_o$ denote the MOSFET small-signal output
     - At $f = 10.05\text{ kHz}$ (`EXP5.png`, midband): $\vert{}Z_{out}\vert{} = \mathbf{2.70\text{ k}\Omega}$ ($2.7000464\text{ k}\Omega$).
         
 
-||**Output resistance (RoutR_{out}Rout​)**|
-|---|---|
-|**Calculated**|**$2.70\text{ k}\Omega$** ($R_D \parallel r_o \approx R_D$)|
-|**Measured**|**$2.70\text{ k}\Omega$**|
+| **Output resistance $(RoutR_{out}Rout​)$** |                                                             |
+| ------------------------------------------ | ----------------------------------------------------------- |
+| *Calculated*                               | **$2.70\text{ k}\Omega$** ($R_D \parallel r_o \approx R_D$) |
+| *Measured*                                 | **$2.70\text{ k}\Omega$**                                   |
+|                                            |                                                             |
 
 - **Why is $R_L$ equal to $R_{out}$ when $V_{out}$ is halved?** By Thévenin's theorem, the output acts as an ideal source in series with $R_{out}$, forming a voltage divider with $R_L$: $V_{out} = V_{out,\text{open}}\dfrac{R_L}{R_{out} + R_L}$. Halving $V_{out}$ sets $\dfrac{R_L}{R_{out} + R_L} = \dfrac{1}{2}$, which means **$R_L = R_{out}$**.
     

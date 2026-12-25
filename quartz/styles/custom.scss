@@ -104,6 +104,19 @@ body {
     color: var(--math-color) !important;
 }
 
+.page article .table-container {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    width: 100%;
+}
+
+.page article table {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    width: auto; // keeps narrow tables sized to their content instead of stretching
+}
+
 // ---------------------------------------------------------------
 // Site tweaks (kept from the previous custom.scss)
 // ---------------------------------------------------------------
