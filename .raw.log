@@ -1,0 +1,81 @@
+Z:\home\basil\productive\quartz\.git\config(2): Expected node name here.
+ repositoryformatversion = 0
+                         ^^^
+Z:\home\basil\productive\quartz\.git\config(2): Expected device instantiation or directive here.
+ repositoryformatversion = 0
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(3): Expected node name here.
+ filemode = true
+          ^^^^^^
+Z:\home\basil\productive\quartz\.git\config(3): Expected device instantiation or directive here.
+ filemode = true
+^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(4): Expected node name here.
+ bare = false
+      ^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(4): Expected device instantiation or directive here.
+ bare = false
+^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(5): Expected nodes here.
+ logallrefupdates = true
+                  ^^^^^^
+Z:\home\basil\productive\quartz\.git\config(6): Expected device instantiation or directive here.
+[remote "origin"]
+^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(7): Expected nodes here.
+ url = https://github.com/Base-lL/Batch68_EE_yr1
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(8): Expected node name here.
+ fetch = +refs/heads/*:refs/remotes/origin/*
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(8): Expected device instantiation or directive here.
+ fetch = +refs/heads/*:refs/remotes/origin/*
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(9): Expected device instantiation or directive here.
+[branch "main"]
+^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(10): Expected node name here.
+ remote = origin
+        ^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(10): Expected device instantiation or directive here.
+ remote = origin
+^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(11): Expected node name here.
+ vscode-merge-base = origin/v4
+                   ^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(11): Expected device instantiation or directive here.
+ vscode-merge-base = origin/v4
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(12): Expected node name here.
+ merge = refs/heads/main
+       ^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(12): Expected device instantiation or directive here.
+ merge = refs/heads/main
+^^^^^^^^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(13): Expected device instantiation or directive here.
+[remote "upstream"]
+^^^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(14): Expected nodes here.
+ url = https://github.com/jackyzha0/quartz.git
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(15): Expected node name here.
+ fetch = +refs/heads/*:refs/remotes/upstream/*
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(15): Expected device instantiation or directive here.
+ fetch = +refs/heads/*:refs/remotes/upstream/*
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(16): Expected device instantiation or directive here.
+[branch "v5"]
+^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(17): Expected node name here.
+ remote = origin
+        ^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(17): Expected device instantiation or directive here.
+ remote = origin
+^^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(18): Expected node name here.
+ merge = refs/heads/v5
+       ^^^^^^^^^^^^^^^
+Z:\home\basil\productive\quartz\.git\config(18): Expected device instantiation or directive here.
+ merge = refs/heads/v5
+^^^^^^^^^^^^^^^^^^^^^^
