@@ -1,0 +1,31 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+  % --- style: arrow on the source, hollow open terminals ---
+  \ctikzset{tripoles/mos style/arrows, transistors/arrow pos=end}
+  \ctikzset{poles/open fill opacity=0}
+
+  % --- M1 ---
+  \node[nmos] (M1) at (0,0) {};
+  \node[anchor=west] at ([shift={(0.4,0)}]M1.center) {$M_1$};
+  % --- input ---
+  \draw (M1.G) to[short, -o] ++(-0.7,0) node[left] {$V_\mathrm{in}$};
+  % --- R_D from the supply, output at the drain ---
+  \draw (M1.D) -- ++(0,0.5) coordinate (out);
+  \draw (out) to[R, l_=$R_\mathrm{D}$] ++(0,1.4) coordinate (vdd);
+  \draw (vdd) ++(-0.3,0) -- ++(0.6,0) node[right] {$V_\mathrm{DD}$};
+  \draw (out) to[short, *-o] ++(0.9,0) node[right] {$V_\mathrm{out}$};
+  % --- source to ground ---
+  \draw (M1.S) -- ++(0,-0.5) node[ground] {};
+
+  % --- r_O (channel-length modulation), dashed, across drain-source ---
+  \draw (M1.D) to[short, *-] ++(1.5,0) coordinate (ra);
+  \draw (M1.S) to[short, *-] ++(1.5,0) coordinate (rb);
+  \draw[dashed] (ra) to[R, l=$r_\mathrm{O}$] (rb);
+
+\end{circuitikz}
+\end{document}

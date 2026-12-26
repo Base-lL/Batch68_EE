@@ -1,0 +1,26 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+  % --- style: arrow on the source, hollow open terminals ---
+  \ctikzset{tripoles/mos style/arrows, transistors/arrow pos=end}
+  \ctikzset{poles/open fill opacity=0}
+
+  % --- M1 (mirrored, gate on the right) ---
+  \node[nmos, xscale=-1] (M1) at (0,0) {};
+  \node[anchor=east] at ([shift={(-0.4,0.05)}]M1.center) {$M_1$};
+  % --- R_D from the supply, output at the drain ---
+  \draw (M1.D) -- ++(0,0.5) coordinate (out);
+  \draw (out) to[R, l_=$R_\mathrm{D}$] ++(0,1.4) coordinate (vdd);
+  \draw (out) to[short, *-o] ++(0.9,0) node[right] {$V_\mathrm{out}$};
+  \draw (vdd) ++(-0.3,0) -- ++(0.6,0) node[right] {$V_\mathrm{DD}$};
+  % --- gate bias ---
+  \draw (M1.G) to[short, -*] ++(0.7,0) node[right] {$V_\mathrm{b}$};
+  % --- input at the source ---
+  \draw (M1.S) -- ++(0,-0.5) to[short, -o] ++(-1.0,0) node[left] {$V_\mathrm{in}$};
+
+\end{circuitikz}
+\end{document}

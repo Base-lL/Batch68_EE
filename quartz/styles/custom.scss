@@ -27,7 +27,7 @@ body {
     --right-bg-color: #1f1d1a;  // Graph View / Table of Contents panel
     --sidebar-width: 300px;       // Max width for each side panel on desktop
 
-    --file-line-width: 90%;
+    --file-line-width: 100%;
 }
 
 // 2. Remove the max-width cap so the layout spans 100% of the screen
@@ -40,6 +40,7 @@ body {
 // Center panel fills all remaining space
 .page > #quartz-body .center {
     max-width: 100% !important;
+    padding: 0 1rem;
 }
 
 // Left sidebar styling
@@ -106,7 +107,6 @@ body {
 
 .page article .table-container {
     display: flex;
-    justify-content: center;
     overflow-x: auto;
     width: 100%;
 }
@@ -116,6 +116,7 @@ body {
     margin-right: auto !important;
     width: auto; // keeps narrow tables sized to their content instead of stretching
 }
+
 
 
 // ---------------------------------------------------------------
