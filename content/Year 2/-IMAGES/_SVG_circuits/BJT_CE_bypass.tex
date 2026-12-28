@@ -1,0 +1,30 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+  % --- style: hollow open terminals ---
+  \ctikzset{poles/open fill opacity=0}
+
+  % --- Q1 ---
+  \node[npn] (Q1) at (0,0) {};
+  \node[anchor=west] at ([shift={(0.4,0)}]Q1.center) {$Q_1$};
+  % --- R_C from the supply, output at the collector ---
+  \draw (Q1.C) -- ++(0,0.5) coordinate (out);
+  \draw (out) to[R, l_=$R_\mathrm{C}$] ++(0,1.4) coordinate (vcc);
+  \draw (out) to[short, *-o] ++(0.9,0) node[right] {$V_\mathrm{out}$};
+  % --- R_E and bypass capacitor C_E ---
+  \draw (Q1.E) -- ++(0,-0.4) coordinate (e);
+  \draw (e) to[R, l_=$R_\mathrm{E}$] ++(0,-1.2) node[ground] {};
+  \draw (e) to[short, *-] ++(1.0,0) to[C, l=$C_\mathrm{E}$] ++(0,-1.2) node[ground] {};
+  % --- base node and voltage divider ---
+  \draw (Q1.B) -- ++(-0.8,0) coordinate (b);
+  \draw (b) to[R, l_=$R_1$] (b |- vcc);
+  \draw (b |- vcc) -- (vcc) -- ++(0.3,0) node[right] {$V_\mathrm{CC}$};
+  \draw (b) to[R, l=$R_2$, *-] ++(0,-1.6) node[ground] {};
+  \draw (b) to[C, l_=$C_1$, *-o] ++(-1.0,0) node[left] {$V_\mathrm{in}$};
+
+\end{circuitikz}
+\end{document}

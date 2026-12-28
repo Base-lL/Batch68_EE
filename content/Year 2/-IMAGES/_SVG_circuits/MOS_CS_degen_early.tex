@@ -1,0 +1,35 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+% Solid-channel NMOS symbol with source arrow
+    \ctikzset{tripoles/mos style/arrows}
+
+    % MOSFET M1
+    \node[nmos] (M1) at (0, 0) {};
+    \node[right=4pt] at (M1.D |- M1.G) {$M_1$};
+
+    % Input at gate
+    \draw (M1.G) to[short, -o] ++(-0.6, 0) node[left] {$V_{\mathrm{in}}$};
+
+    % Drain path: r_O junction, V_out branch, R_D, and V_DD rail
+    \draw (M1.D) -- ++(0, 0.4) coordinate (dnode)
+                 -- ++(0, 0.5) coordinate (voutnode)
+                 to[R, l_=$R_{\mathrm{D}}$] ++(0, 1.7) coordinate (vdd);
+    \draw ([xshift=-0.35cm]vdd) -- ([xshift=0.35cm]vdd) node[right] {$V_{\mathrm{DD}}$};
+    \draw (voutnode) to[short, *-o] ++(0.9, 0) node[right] {$V_{\mathrm{out}}$};
+
+    % Source path: r_O junction, R_S, and ground
+    \draw (M1.S) -- ++(0, -0.4) coordinate (snode)
+                 to[R, l_=$R_{\mathrm{S}}$] ++(0, -1.7) node[ground] {};
+
+    % Dashed output resistance r_O between drain and source nodes
+    \draw (dnode) to[short, *-] ++(1.8, 0) coordinate (rOtop);
+    \draw (snode) to[short, *-] ++(1.8, 0) coordinate (rObot);
+    \draw[densely dashed] (rOtop) to[R, l=$r_{\mathrm{O}}$] (rObot);
+
+\end{circuitikz}
+\end{document}

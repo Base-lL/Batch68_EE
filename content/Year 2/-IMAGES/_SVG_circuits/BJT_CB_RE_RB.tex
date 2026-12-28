@@ -1,0 +1,27 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+  % --- style: hollow open terminals ---
+  \ctikzset{poles/open fill opacity=0}
+
+  % --- Q1 (mirrored, base on the right) ---
+  \node[npn, xscale=-1] (Q1) at (0,0) {};
+  \node[anchor=east] at ([shift={(-0.4,0.05)}]Q1.center) {$Q_1$};
+  % --- R_C from the supply, output at the collector ---
+  \draw (Q1.C) -- ++(0,0.5) coordinate (out);
+  \draw (out) to[R, l_=$R_\mathrm{C}$] ++(0,1.4) coordinate (vcc);
+  \draw (vcc) ++(-0.3,0) -- ++(0.6,0) node[right] {$V_\mathrm{CC}$};
+  \draw (out) to[short, *-o] ++(0.9,0) node[right] {$V_\mathrm{out}$};
+  % --- base resistance R_B to V_B ---
+  \draw (Q1.B) to[R, l=$R_\mathrm{B}$] ++(1.2,0) to[short, -*] ++(0.5,0) node[right] {$V_\mathrm{B}$};
+
+  % --- R_E in series with the input ---
+  \draw (Q1.E) -- ++(0,-0.5) coordinate (x);
+  \draw (x) to[R, l=$R_\mathrm{E}$, *-o] ++(-1.5,0) node[left] {$V_\mathrm{in}$};
+
+\end{circuitikz}
+\end{document}

@@ -15,46 +15,51 @@ body {
 
     --bold-color: #00d4ec;
     --italic-color: #ff3873;
-    --bold-italic-color: #ff5500;
-    --math-color: #b4d5f8;
+    --bold-italic-color: #08ffd6;
+
     --code-normal: #0099ff;
     --code-background: #181825;
 
     --text-color: #D6BFA2;
-    --sidebar-bg-color: #2B2622;
     --bg-color: #232323;
-    --left-bg-color: #181818;   // Explorer / Search panel
-    --right-bg-color: #1f1d1a;  // Graph View / Table of Contents panel
-    --sidebar-width: 300px;       // Max width for each side panel on desktop
+    --sidebar-width: 200px;
 
     --file-line-width: 100%;
 }
 
-// 2. Remove the max-width cap so the layout spans 100% of the screen
+:root[saved-theme="light"] {
+    --math-color: #0043c2;
+    --sidebar-color: #f4ecd3;
+}
+
+:root[saved-theme="dark"] {
+    --math-color: #b4d5f8;
+    --sidebar-color: #1b1815;
+}
+
+:root[saved-theme="light"] img[src*="_svg_circuits"] {
+    filter: invert(1);
+}
+
 .page {
     max-width: 100% !important;
 }
 
-// 3. On desktop: fix both sidebars at --sidebar-width and let the center expand
+.page > #quartz-body {
+    .center {
+        max-width: 100% !important;
+        padding: 0 1rem;
+    }
 
-// Center panel fills all remaining space
-.page > #quartz-body .center {
-    max-width: 100% !important;
-    padding: 0 1rem;
+    .sidebar {
+        background-color: var(--sidebar-color);
+
+        &.left {
+            padding: 1em 1rem;
+        }
+    }
 }
 
-// Left sidebar styling
-.page > #quartz-body .sidebar.left {
-    background-color: var(--left-bg-color);
-    padding: 1em 1rem;
-}
-
-// Right sidebar styling
-.page > #quartz-body .sidebar.right {
-    background-color: var(--right-bg-color);
-}
-
-// Hide the "Properties" header & count (keeps the tags row visible)
 .page-header .metadata-properties-heading,
 .page-header .metadata-properties-count {
     display: none !important;
@@ -69,11 +74,6 @@ body {
 //     --darkgray: var(--text-color); // Quartz's primary body text variable
 // }
 
-// ---------------------------------------------------------------
-// Apply the colors
-// Quartz's base.scss sets `.page article p > strong`, which beats
-// the theme, so these use matching selectors and !important
-// ---------------------------------------------------------------
 @each $n in 1, 2, 3, 4, 5, 6 {
     .page article h#{$n} {
         color: var(--h#{$n}-color) !important;
@@ -89,7 +89,6 @@ body {
     color: var(--italic-color) !important;
 }
 
-// ***bold italic*** is <em><strong>, **_x_** is <strong><em>
 .page article strong em,
 .page article em strong {
     color: var(--bold-italic-color) !important;
@@ -98,11 +97,6 @@ body {
 .page article :not(pre) > code {
     color: var(--code-normal);
     background: var(--code-background);
-}
-
-.katex,
-.katex-display {
-    color: var(--math-color) !important;
 }
 
 .page article .table-container {
@@ -114,14 +108,14 @@ body {
 .page article table {
     margin-left: auto !important;
     margin-right: auto !important;
-    width: auto; // keeps narrow tables sized to their content instead of stretching
+    width: auto;
 }
 
+.katex,
+.katex-display{
+    color: var(--math-color) !important;
+}
 
-
-// ---------------------------------------------------------------
-// Site tweaks (kept from the previous custom.scss)
-// ---------------------------------------------------------------
 p img {
     display: block;
     margin-left: auto;
@@ -134,7 +128,7 @@ a.internal.tag-link {
     box-sizing: border-box;
     padding: 0.15rem 0.3rem !important;
     line-height: 1.3 !important;
-    border-radius: 999px !important; // or 5px to match base.scss
+    border-radius: 999px !important;
     overflow: visible !important;
     white-space: nowrap;
 }

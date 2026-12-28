@@ -1,0 +1,22 @@
+\documentclass[border=10pt]{standalone}
+\usepackage{circuitikz}
+
+\begin{document}
+\color{white}
+\begin{circuitikz}[scale=2, transform shape, line width=1pt, american voltages]
+
+  % --- style: hollow open terminals ---
+  \ctikzset{poles/open fill opacity=0}
+
+  % --- Q1 ---
+  \node[npn] (Q1) at (0,0) {};
+  \node[anchor=west] at ([shift={(0.4,0)}]Q1.center) {$Q_1$};
+  \draw (Q1.C) -- ++(0,0.5) coordinate (vcc);
+  \draw (vcc) ++(-0.3,0) -- ++(0.6,0) node[right] {$V_\mathrm{CC}$};
+  \draw (Q1.E) -- ++(0,-0.6) coordinate (out);
+  \draw (out) to[short, *-o] ++(0.9,0) node[right] {$V_\mathrm{out}$};
+  \draw (out) to[R, l_=$R_\mathrm{E}$] ++(0,-1.6) node[ground] {};
+  \draw (Q1.B) to[R, l=$R_\mathrm{S}$, -o] ++(-1.4,0) node[left] {$V_\mathrm{in}$};
+
+\end{circuitikz}
+\end{document}
